@@ -2,3 +2,5 @@
 test/fixtures/
 # Snapshot of PR-authored config kept for review; do not reformat
 .claude-pr/
+# Vendored upstream skill assets; keep byte-identical to upstream for clean updates
+.claude/skills/
