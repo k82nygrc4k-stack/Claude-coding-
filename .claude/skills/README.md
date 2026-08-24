@@ -45,3 +45,39 @@ passes 130 of 132; `test_catalog_refresh` and `test_relevance_evaluator` fail to
 import because they look for `scripts/refresh-google-fonts.py` and
 `scripts/evaluate-relevance.py`, which exist only in the upstream repo root and
 are not part of any skill install. They are not run by `bun test`.
+
+## 21st.dev skills (`21st-ai`, `21st-cli-use`, `21st-design-sync`, `21st-registry`)
+
+- **Upstream**: https://github.com/21st-dev/claude-code-plugin
+- **Version**: 0.4.0
+- **License**: Apache-2.0 (see `21st-LICENSE.txt`)
+- **Source path**: the upstream repo's `plugins/21st/skills/`.
+- **Requires**: `npx @21st-dev/cli` at runtime, and `API_KEY_21ST` in the
+  environment (get a key at https://21st.dev/settings/api-keys).
+
+Copied verbatim — no local modifications. These four `SKILL.md` files are
+self-contained (they shell out to the `21st` CLI and reference no plugin-only
+paths), so they work unchanged as project skills.
+
+The same upstream plugin also registers the `21st` MCP server. Since `/plugin`
+is unavailable in this environment, that half lives in the repo root `.mcp.json`
+instead — see below. Together the two replicate what
+`/plugin install 21st@21st` would have installed.
+
+## The `21st` MCP server (`/.mcp.json`)
+
+Written by `claude mcp add --transport http 21st https://21st.dev/api/mcp
+--header 'x-api-key: ${API_KEY_21ST}' --scope project`, and byte-identical to
+the upstream plugin's own `plugins/21st/.mcp.json`.
+
+The key is **not** committed: `${API_KEY_21ST}` is expanded by Claude Code at
+connect time from the environment. Export it in the shell that launches Claude
+Code, then approve the project server (Claude Code prompts on first use in a new
+project, or check `/mcp`).
+
+```bash
+export API_KEY_21ST="sk_..."
+```
+
+Metadata search is free on 21st.dev; component code, generation, and writes are
+metered against the key.
